@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const OPERATORS = {
-        vikash: { password: "12345", displayName: "Vikash" },
-        vishal: { password: "12345", displayName: "Vishal" }
+        vikash: { password: "Vk#94mP@2026!xQ", displayName: "Vikash" },
+        vishal: { password: "Vk#94mP@2026!xQ", displayName: "Vishal" }
     };
 
     // Exact elements from your cl.html
