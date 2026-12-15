@@ -3,26 +3,297 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cl Compliance - Login</title>
+    <title>UCC Compliance Portal — Enterprise Access</title>
     <link rel="stylesheet" href="cl.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div class="left-panel">
-            <div class="logo">
-                Cl<span class="dot"></span>
-            </div>
-        </div>
 
-        <div class="right-panel">
-            <div class="login-card">
-                <h2>Verify your email address</h2>
-                <p>Enter your registered email address.</p>
-                <input type="email" class="email-input" placeholder="Enter your email address" required>
-                <button class="otp-btn">GET OTP</button>
+    <div class="login-page-shell">
+
+        <!-- Interactive Canvas Particle & Telemetry Mesh -->
+        <canvas id="hudParticleCanvas" class="hud-canvas" aria-hidden="true"></canvas>
+        <div class="ambient-vignette" aria-hidden="true"></div>
+
+        <!-- Top Telemetry Bar -->
+        <header class="telemetry-header">
+            <div class="brand-tag">
+                <span class="brand-pulse-bar"></span>
+                <span>UCC COMPLIANCE PORTAL</span>
+                <span class="header-sep">-</span>
+                <span class="sub-tag">ENTERPRISE ACCESS</span>
             </div>
-        </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>SYSTEM ONLINE · 256-BIT ENCRYPTED SESSION</span>
+            </div>
+
+            <div class="node-meta">
+                <span>SERVER NODE: AP-SOUTH-1</span>
+                <span>·</span>
+                <span>LATENCY: <strong id="liveLatencyValue">12MS</strong></span>
+                <span>·</span>
+                <span class="secure-badge">SECURE-LINK</span>
+            </div>
+        </header>
+
+        <!-- Main Split Workspace -->
+        <main class="auth-workspace">
+
+            <!-- Left Column: Pro-Level Holographic Shield & Telemetry Cards -->
+            <section class="visual-column">
+                <div class="shield-stage" id="shieldStage">
+                    <div class="crosshair-grid"></div>
+                    <div class="diagonal-rays"></div>
+                    <div class="sonar-pulse"></div>
+                    <div class="sonar-pulse delay-2"></div>
+                    <div class="radar-sweep"></div>
+
+                    <!-- Multi-Ring Pro HUD Orbitals -->
+                    <svg class="hud-svg-rings" viewBox="0 0 320 320" aria-hidden="true">
+                        <circle class="svg-ring-outer" cx="160" cy="160" r="144" />
+                        <circle class="svg-ring-ticks" cx="160" cy="160" r="130" />
+                        <circle class="svg-ring-inner" cx="160" cy="160" r="112" />
+                    </svg>
+
+                    <!-- 3D Parallax Holographic Shield -->
+                    <div class="shield-border-wrap" id="shieldCoreTilt">
+                        <div class="shield-core">
+                            <div class="shield-scanline"></div>
+                            <div class="shield-hex-overlay"></div>
+                            <div class="shield-title">UCC</div>
+                            <div class="shield-lock-box">
+                                <i class="ri-lock-line shield-lock" id="shieldLockIcon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2x2 Telemetry Grid -->
+                <div class="status-grid">
+                    <div class="status-card">
+                        <div class="status-card-top">
+                            <span>DID REGISTRY:</span>
+                            <strong class="text-cyan">ACTIVE</strong>
+                        </div>
+                        <div class="thin-line-track">
+                            <div class="thin-line-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card-top">
+                            <span>OTP GATEWAY:</span>
+                            <strong class="text-cyan">READY</strong>
+                        </div>
+                        <div class="thin-line-track">
+                            <div class="thin-line-fill delay-1"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-card-wrapper">
+                        <div class="status-card">
+                            <div class="status-card-top">
+                                <span>CONSENT LEDGER:</span>
+                                <strong class="text-emerald">SYNCHRONIZED</strong>
+                            </div>
+                        </div>
+                        <div class="dash-row">
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                        </div>
+                    </div>
+
+                    <div class="status-card-wrapper">
+                        <div class="status-card">
+                            <div class="status-card-top">
+                                <span>COMPLIANCE STATUS:</span>
+                                <strong class="text-indigo">ENFORCED</strong>
+                            </div>
+                        </div>
+                        <div class="dash-row">
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                            <span class="dash"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Energy Conduit Divider -->
+            <div class="workspace-divider" aria-hidden="true">
+                <span class="divider-spark"></span>
+            </div>
+
+            <!-- Right Column: Pro Glass HUD Auth Card -->
+            <section class="auth-column">
+                <div class="auth-card" id="authCard">
+                    <span class="corner-bracket top-left"></span>
+                    <span class="corner-bracket bottom-right"></span>
+                    <div class="card-scanner-beam"></div>
+
+                    <!-- Step Tabs -->
+                    <div class="step-tabs">
+                        <div class="step-tab active" id="tabStep1">
+                            <i class="ri-mail-line"></i>
+                            <span>EMAIL &amp; LOGIN</span>
+                        </div>
+                        <div class="step-tab" id="tabStep2">
+                            <i class="ri-lock-line"></i>
+                            <span>VERIFY OTP</span>
+                        </div>
+                    </div>
+
+                    <!-- STEP 1: Username, Gmail & Password -->
+                    <div id="step1Panel" class="step-panel active">
+                        <div class="heading-row">
+                            <h2 class="auth-heading">INITIALIZE AUTHENTICATION</h2>
+                            <span class="operator-pill" id="operatorRecognizedBadge">READY</span>
+                        </div>
+                        <p class="auth-subtext">
+                            Enter your authorized operator username, Gmail address, and password to request a one-time verification code.
+                        </p>
+
+                        <form id="credentialsForm" class="auth-form" novalidate>
+                            <div class="input-group">
+                                <label for="usernameInput">OPERATOR USERNAME</label>
+                                <div class="input-wrapper">
+                                    <i class="ri-user-line leading-icon"></i>
+                                    <input
+                                        type="text"
+                                        id="usernameInput"
+                                        placeholder="vikash or vishal"
+                                        autocomplete="username"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="gmailInput">OPERATOR EMAIL ADDRESS</label>
+                                <div class="input-wrapper">
+                                    <i class="ri-mail-line leading-icon"></i>
+                                    <input
+                                        type="email"
+                                        id="gmailInput"
+                                        placeholder="operator@gmail.com"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="passwordInput">OPERATOR PASSWORD</label>
+                                <div class="input-wrapper">
+                                    <i class="ri-key-2-line leading-icon"></i>
+                                    <input
+                                        type="password"
+                                        id="passwordInput"
+                                        placeholder="Enter password"
+                                        autocomplete="current-password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-pass-btn" id="togglePasswordBtn" aria-label="Toggle password visibility">
+                                        <i class="ri-eye-off-line" id="togglePasswordIcon"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="helper-caption">
+                                Verification code will be dispatched via secure OTP gateway
+                            </div>
+
+                            <div id="step1Feedback" class="feedback-msg" role="alert"></div>
+
+                            <button type="submit" class="primary-auth-btn" id="sendOtpBtn">
+                                <span>INITIALIZE OTP</span>
+                                <i class="ri-arrow-right-line btn-arrow"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- STEP 2: Verify 4-Digit OTP -->
+                    <div id="step2Panel" class="step-panel">
+                        <div class="heading-row">
+                            <h2 class="auth-heading">VERIFY OTP</h2>
+                            <span class="operator-pill verified">CODE SENT</span>
+                        </div>
+                        <p class="auth-subtext" id="otpSentDescription">
+                            Enter the 4-digit verification code dispatched to your Gmail address.
+                        </p>
+
+                        <form id="otpForm" class="auth-form" novalidate>
+                            <div class="input-group">
+                                <label for="otpInput">ONE-TIME VERIFICATION CODE</label>
+                                <div class="input-wrapper">
+                                    <i class="ri-shield-keyhole-line leading-icon"></i>
+                                    <input
+                                        type="text"
+                                        id="otpInput"
+                                        maxlength="6"
+                                        inputmode="numeric"
+                                        placeholder="Enter 4-digit OTP"
+                                        autocomplete="one-time-code"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="otp-meta-row">
+                                <span id="otpTimerText">Code expires in 60s</span>
+                                <button type="button" class="link-action-btn" id="resendOtpBtn" disabled>
+                                    Resend OTP
+                                </button>
+                            </div>
+
+                            <div id="step2Feedback" class="feedback-msg" role="alert"></div>
+
+                            <button type="submit" class="primary-auth-btn" id="verifyOtpBtn">
+                                <span>VERIFY &amp; ENTER</span>
+                                <i class="ri-arrow-right-line btn-arrow"></i>
+                            </button>
+
+                            <button type="button" class="secondary-back-btn" id="backToLoginBtn">
+                                <i class="ri-arrow-left-line"></i>
+                                <span>BACK TO LOGIN</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-footer-note">
+                        RESTRICTED ACCESS · AUTHORIZED PERSONNEL ONLY
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Telemetry Bar -->
+        <footer class="telemetry-footer">
+            <div class="footer-brand">
+                <span>UCC PORTAL v2.6</span>
+                <span>·</span>
+                <span>SECURE COMPLIANCE ENVIRONMENT</span>
+            </div>
+            <div class="footer-session">
+                <span>SESSION ID: UCC-8492-7058</span>
+                <span>·</span>
+                <span id="liveUtcClock">UTC 2026</span>
+            </div>
+        </footer>
+
     </div>
+
+    <div id="loginToastContainer" class="toast-container"></div>
 
     <script src="cl.js"></script>
 </body>

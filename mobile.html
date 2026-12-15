@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCC Authenticator — Mobile MFA</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body {
+            min-height: 100dvh;
+            background: #060b14;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .phone-card {
+            width: 100%;
+            max-width: 380px;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        h2 { font-size: 19px; margin-bottom: 8px; }
+        p { font-size: 13.5px; color: #94a3b8; margin-bottom: 20px; }
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .num-btn {
+            height: 68px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        .num-btn:active { transform: scale(0.95); background: #38bdf8; color: #060b14; }
+        .status-msg { font-size: 13px; font-weight: 600; min-height: 20px; }
+    </style>
+</head>
+<body>
+    <div class="phone-card">
+        <span class="badge">UCC MOBILE AUTHENTICATOR</span>
+        <h2 id="titleText">Waiting for Login Request...</h2>
+        <p id="subText">Keep this screen open on your phone. When you sign in on your PC, 3 numbers will appear here.</p>
+        <div class="num-grid" id="numGrid"></div>
+        <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <script>
+        let activeChallengeId = null;
+        const titleText = document.getElementById("titleText");
+        const subText = document.getElementById("subText");
+        const numGrid = document.getElementById("numGrid");
+        const statusMsg = document.getElementById("statusMsg");
+
+        async function pollPendingChallenge() {
+            try {
+                const res = await fetch("/mfa/pending");
+                const data = await res.json();
+
+                if (data.challenge && data.challenge.challengeId !== activeChallengeId) {
+                    activeChallengeId = data.challenge.challengeId;
+                    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+
+                    titleText.textContent = "Approve Sign-In Request";
+                    subText.textContent = `Tap the matching number shown on ${data.challenge.username}'s PC screen:`;
+                    statusMsg.textContent = "";
+
+                    numGrid.innerHTML = data.challenge.options
+                        .map(num => `<button class="num-btn" onclick="tapNumber('${num}')">${num}</button>`)
+                        .join("");
+                } else if (!data.challenge && activeChallengeId) {
+                    activeChallengeId = null;
+                    numGrid.innerHTML = "";
+                    titleText.textContent = "Waiting for Login Request...";
+                    subText.textContent = "Ready for next sign-in check.";
+                }
+            } catch (_e) {}
+        }
+
+        async function tapNumber(num) {
+            if (!activeChallengeId) return;
+            const res = await fetch("/mfa/respond", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ challengeId: activeChallengeId, selectedNumber: num })
+            });
+            const data = await res.json();
+            numGrid.innerHTML = "";
+            activeChallengeId = null;
+
+            if (data.success) {
+                titleText.textContent = "Sign-In Approved";
+                subText.textContent = "Your PC dashboard is unlocking now.";
+                statusMsg.style.color = "#34d399";
+                statusMsg.textContent = data.message;
+            } else {
+                titleText.textContent = "Sign-In Blocked";
+                subText.textContent = "Incorrect number selected.";
+                statusMsg.style.color = "#fb7185";
+                statusMsg.textContent = data.message;
+            }
+        }
+
+        setInterval(pollPendingChallenge, 1500);
+        pollPendingChallenge();
+    </script>
+</body>
+</html>
