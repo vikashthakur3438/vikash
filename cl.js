@@ -342,7 +342,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 sessionStorage.setItem("mfaVerified", "true");
                 sessionStorage.setItem("userName", activeUser.displayName);
                 sessionStorage.setItem("userEmail", activeEmail);
-                sessionStorage.setItem("playWelcomeSong", "true");
                 window.location.href = "/dashboard";
             } catch (_err) {
                 gaStepFeedback.textContent = "Server error verifying Google Authenticator code.";

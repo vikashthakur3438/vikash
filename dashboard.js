@@ -1,3 +1,5 @@
+sessionStorage.removeItem("playWelcomeSong");
+if (window.speechSynthesis) { window.speechSynthesis.cancel(); window.speechSynthesis.speak = () => {}; }
 // STRICT MFA GUARD: Redirect back to / if MFA was not completed
 if (
     sessionStorage.getItem("isAuthenticated") !== "true" ||
